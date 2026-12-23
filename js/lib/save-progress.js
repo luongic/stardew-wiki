@@ -168,23 +168,15 @@ export function readPlayers(root) {
   return [host, ...hands];
 }
 
-// Takes the save's text, or its <SaveGame> element when already parsed
-export function readSaveProgress(xml) {
-  const root = typeof xml === 'string' ? parseSave(xml) : xml;
-  const player = kid(root, 'player');
-  const mail = new Set(kids(kid(player, 'mailReceived'), 'string').map(s => s.textContent.trim()));
-
-  // ---------- Recipes ----------
+// ---------- Recipes: what one farmer has cooked, crafted, built and upgraded ----------
+// Buildings stand on the shared farm; the house, tools and recipes are each farmer's own.
+function readRecipes(player, built) {
   const recipes = new Set();
   const markRecipe = (pred) => RECIPES_DATA.forEach(r => { if (pred(r)) recipes.add(r.id); });
   const cooked = dict(kid(player, 'recipesCooked')).filter(([, v]) => Number(v?.textContent) > 0).map(([k]) => nameOf(k));
   for (const name of cooked) markRecipe(r => r.category === 'cooking' && same(r.nameEn, name));
   const crafted = dict(kid(player, 'craftingRecipes')).filter(([, v]) => Number(v?.textContent) > 0).map(([k]) => k);
   for (const name of crafted) markRecipe(r => !['cooking', 'buildings', 'magical_buildings', 'farmhouse', 'tools'].includes(r.category) && same(r.nameEn, name));
-
-  const farm = location(root, 'Farm');
-  const built = new Set(kids(kid(farm, 'buildings'), 'Building').map(b => text(b, 'buildingType')));
-  for (const b of [...built]) (BUILT_BEFORE[b] || []).forEach(x => built.add(x));
   for (const b of built) markRecipe(r => ['buildings', 'magical_buildings'].includes(r.category) && same(r.nameEn, b));
 
   const house = Number(text(player, 'houseUpgradeLevel')) || 0;
@@ -201,6 +193,19 @@ export function readSaveProgress(xml) {
   if (trashLevel > 0) markRecipe(r => r.category === 'tools' && /trash can/i.test(r.nameEn));
   const owned = new Set(items.map(it => norm(text(it, 'name'))));
   markRecipe(r => r.category === 'weapons' && owned.has(norm(r.nameEn)));
+  return recipes;
+}
+
+// Takes the save's text, or its <SaveGame> element when already parsed
+export function readSaveProgress(xml) {
+  const root = typeof xml === 'string' ? parseSave(xml) : xml;
+  const player = kid(root, 'player');
+  const mail = new Set(kids(kid(player, 'mailReceived'), 'string').map(s => s.textContent.trim()));
+
+  const farm = location(root, 'Farm');
+  const built = new Set(kids(kid(farm, 'buildings'), 'Building').map(b => text(b, 'buildingType')));
+  for (const b of [...built]) (BUILT_BEFORE[b] || []).forEach(x => built.add(x));
+  const recipes = readRecipes(player, built);
 
   // ---------- Community Center ----------
   const bundles = new Set();
@@ -258,6 +263,12 @@ export function readSaveProgress(xml) {
     bundles: [...bundles],
     museum: [...museum],
     quests: readQuests(root, player, mail, built),
+    // Recipes and quests of each farmer (co-op), host first
+    progressBy: [player, ...kids(kid(root, 'farmhands'), 'Farmer').filter(f => text(f, 'name'))].map(f => ({
+      name: text(f, 'name'),
+      recipes: [...readRecipes(f, built)],
+      quests: readQuests(root, f, new Set(kids(kid(f, 'mailReceived'), 'string').map(x => x.textContent.trim())), built)
+    })),
     players: readPlayers(root),
     fish: { caught: fish.length - missingFish.length, total: fish.length, missing: missingFish, caughtEn: fish.filter(f => caught.has(norm(f.nameEn))).map(f => f.nameEn), byPlayer: fishBy },
     unmatchedBundles

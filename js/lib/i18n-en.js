@@ -1157,6 +1157,10 @@ export const NAMES_EN = {
   "Nguồn và ảnh: Official Stardew Valley Wiki (Carpenter's Shop, Trailer).": "Source and pictures: Official Stardew Valley Wiki (Carpenter's Shop, Trailer).",
   'Đang có / cần': 'Have / need',
 
+  // Recipes / Quests: view one co-op player
+  'Đánh dấu chung': 'Shared ticks', 'Đang xem theo file save của': "Showing the save's progress for",
+  'Chọn "Đánh dấu chung" để tự đánh dấu.': 'Pick "Shared ticks" to tick by hand.',
+
   // Buff stat labels
   'Câu cá': 'Fishing', 'Phòng thủ': 'Defense', 'May mắn': 'Luck', 'Khai mỏ': 'Mining', 'Canh tác': 'Farming', 'Tốc độ chạy': 'Speed',
   'Hái lượm': 'Foraging', 'Sức tấn công': 'Attack', 'Nam châm hút đồ': 'Magnetism', 'Nam châm hút quặng': 'Magnetism', 'Năng lượng tối đa': 'Max Energy',

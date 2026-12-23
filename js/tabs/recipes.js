@@ -8,6 +8,7 @@ import { iconBox, ingredientList, emptyState, v16Badge, wikiLink, modalHeader, m
 import { planner } from './planner.js';
 import { ITEMS_DATA } from '../../data/items-data.js';
 import { ico } from '../lib/icons.js';
+import { viewedDone, playerChips, playerViewActions } from '../lib/player-view.js';
 
 // Ingredients open the item (or, for dishes and crafted goods, the recipe) they name
 const itemByEn = new Map(ITEMS_DATA.map(i => [i.nameEn, i]));
@@ -36,7 +37,7 @@ function buffClass(stat) {
   return '';
 }
 
-function cardHtml(r, done) {
+function cardHtml(r, done, readOnly = false) {
   return `
     <article class="card ${done ? 'is-done' : ''}">
       <header class="card__head">
@@ -47,7 +48,7 @@ function cardHtml(r, done) {
             <div class="card__sub">${altName(r)} ${v16Badge(r.version16)}</div>
           </div>
         </div>
-        <button class="check-btn" type="button" data-action="toggle-recipe" data-id="${r.id}"
+        <button class="check-btn" type="button" data-action="toggle-recipe" data-id="${r.id}" ${readOnly ? 'disabled' : ''}
                 aria-pressed="${done}" title="${done ? 'Hủy đánh dấu' : 'Đánh dấu đã hoàn thành'}">✓</button>
       </header>
 
@@ -91,13 +92,17 @@ export default {
 
   render(app) {
     const grid = document.getElementById('recipesGrid');
+    // One co-op player's progress from the save, or the shared ticks
+    const done = viewedDone('recipes', 'recipes') || app.completedRecipes;
+    const readOnly = done !== app.completedRecipes;
+    document.getElementById('recipesPlayers').innerHTML = playerChips('recipes', 'recipes', RECIPES_DATA.map(x => x.id), app.completedRecipes);
     const filter = app.filters.recipes;
     const q = app.searchQuery;
 
     const list = RECIPES_DATA.filter(r => {
       if (!passesFilter(r, filter)) return false;
       if (app.toggles.v16 && !r.version16) return false;
-      if (app.toggles.unfinished && app.completedRecipes.has(r.id)) return false;
+      if (app.toggles.unfinished && done.has(r.id)) return false;
       if (app.toggles.buffs && !r.buffs?.length) return false;
       if (q) {
         return matches(q, r.name, r.nameEn, r.desc, r.source,
@@ -107,7 +112,7 @@ export default {
     });
 
     grid.innerHTML = list.length
-      ? list.map(r => cardHtml(r, app.completedRecipes.has(r.id))).join('')
+      ? list.map(r => cardHtml(r, done.has(r.id), readOnly)).join('')
       : emptyState('search', 'Không tìm thấy công thức nào phù hợp!', 'Hãy thử tìm từ khóa khác hoặc tắt bớt các bộ lọc đang chọn.');
   },
 
@@ -144,6 +149,7 @@ export default {
   },
 
   actions: {
+    ...playerViewActions,
     'toggle-recipe': (app, el) => app.toggleCompleted('recipe', el.dataset.id),
     'planner-add': (app, el) => {
       planner.add(el.dataset.id);

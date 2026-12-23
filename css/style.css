@@ -3040,3 +3040,8 @@ h2 .pixel-icon, h3 .pixel-icon, .panel__title .pixel-icon { width: 27px; height:
 .cc-upgrade__pics img { max-height: 200px; max-width: 100%; image-rendering: pixelated; border: 2px solid var(--parch-300); }
 .cc-upgrade figcaption { font-size: 0.8rem; color: var(--wood-700); }
 @media (max-width: 480px) { .cc-upgrade__pair img { width: 130px; height: 130px; } }
+
+/* Recipes / Quests: one co-op player's progress from the save */
+.player-view { margin-bottom: 6px; }
+.player-view__note { margin: 0 0 10px; }
+.check-btn:disabled { cursor: not-allowed; opacity: 0.6; }

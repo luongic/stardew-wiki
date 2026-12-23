@@ -19,6 +19,8 @@ export const KEYS = {
   today: 'stardew_wiki_today',
   fishingView: 'stardew_wiki_fishing_view',
   fishCaught: 'stardew_wiki_fish_caught',
+  playerProgress: 'stardew_wiki_player_progress',   // recipes and quests of each farmer in the save
+  playerView: 'stardew_wiki_player_view',           // which farmer each tab shows (-1: shared ticks)
   profiles: 'stardew_wiki_profiles',
   journal: 'stardew_wiki_journal',
   gains: 'stardew_wiki_day_gains',

@@ -6,6 +6,7 @@ import { altName } from '../lib/i18n.js';
 import { QUESTS_DATA } from '../../data/quests-data.js';
 import { emptyState, v16Badge, modalHeader, matches, pixelIcon } from '../lib/templates.js';
 import { ico } from '../lib/icons.js';
+import { viewedDone, playerChips, playerViewActions } from '../lib/player-view.js';
 
 const questById = new Map(QUESTS_DATA.map(q => [q.id, q]));
 
@@ -30,7 +31,7 @@ const revealed = new Set();
 
 const isV16 = q => !!q.version16 || q.category === 'version16';
 
-function cardHtml(q, done) {
+function cardHtml(q, done, readOnly = false) {
   const open = !q.hidden || revealed.has(q.id);
   const blur = open ? '' : 'is-spoiler';
   return `
@@ -47,7 +48,7 @@ function cardHtml(q, done) {
             </div>
           </div>
         </div>
-        <button class="check-btn" type="button" data-action="toggle-quest" data-id="${q.id}"
+        <button class="check-btn" type="button" data-action="toggle-quest" data-id="${q.id}" ${readOnly ? 'disabled' : ''}
                 aria-pressed="${done}" title="${done ? 'Hủy đánh dấu' : 'Đánh dấu đã hoàn thành'}">✓</button>
       </header>
 
@@ -83,19 +84,23 @@ export default {
 
   render(app) {
     const grid = document.getElementById('questsGrid');
+    // One co-op player's progress from the save, or the shared ticks
+    const done = viewedDone('quests', 'quests') || app.completedQuests;
+    const readOnly = done !== app.completedQuests;
+    document.getElementById('questsPlayers').innerHTML = playerChips('quests', 'quests', QUESTS_DATA.map(x => x.id), app.completedQuests);
     const filter = app.filters.quests;
     const query = app.searchQuery;
 
     const list = QUESTS_DATA.filter(q => {
       if (filter !== 'all' && q.category !== filter) return false;
       if (app.toggles.v16 && !isV16(q)) return false;
-      if (app.toggles.unfinished && app.completedQuests.has(q.id)) return false;
+      if (app.toggles.unfinished && done.has(q.id)) return false;
       if (query) return matches(query, q.name, q.nameEn, q.giver, q.desc, q.reward, q.steps);
       return true;
     });
 
     grid.innerHTML = list.length
-      ? list.map(q => cardHtml(q, app.completedQuests.has(q.id))).join('')
+      ? list.map(q => cardHtml(q, done.has(q.id), readOnly)).join('')
       : emptyState('quests', 'Không tìm thấy nhiệm vụ nào!', 'Hãy kiểm tra từ khóa hoặc chuyển sang tab nhiệm vụ khác.');
   },
 
@@ -123,6 +128,7 @@ export default {
   },
 
   actions: {
+    ...playerViewActions,
     'toggle-quest': (app, el) => app.toggleCompleted('quest', el.dataset.id),
     'toggle-spoiler': (app, el) => {
       const id = el.dataset.id;
