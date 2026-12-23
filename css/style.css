@@ -2180,6 +2180,36 @@ code {
    TOASTS & FOOTER
    ========================================================================== */
 
+.update-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  width: fit-content;
+  margin: 0 auto;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  background: var(--wood-900);
+  color: var(--gold);
+  border: var(--px) solid var(--wood-500);
+  box-shadow: var(--frame), var(--drop);
+}
+.update-bar img { width: 20px; height: 20px; flex: none; }
+.update-bar .btn { flex: none; margin: 0; }
+.update-bar__close {
+  flex: none;
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
 .toast-container {
   position: fixed;
   right: 20px;

@@ -4,8 +4,9 @@
 // offline visits. When a new version has been downloaded in the background:
 //   - an important version (version.json "important": true) shows a popup
 //     with what changed and an "Update now" button;
-//   - a minor one is applied quietly the next time the site is opened or
-//     reloaded.
+//   - a minor one is applied straight away when found while the page loads;
+//     found later, a small bar offers to reload (otherwise the open page kept
+//     the old version until the site was reloaded twice).
 // Updating only swaps the site's files: progress, notes and farm plans stay.
 // ==========================================================================
 
@@ -52,9 +53,25 @@ async function onWaiting(worker, atStart = false) {
   const info = await latestInfo();
   if (info?.important) showUpdate(info);
   else if (atStart) worker.postMessage('SKIP_WAITING');
+  else showUpdateBar();
+}
+
+// Minor update ready while the page is open: a bar at the bottom, not a popup
+function showUpdateBar() {
+  if (document.getElementById('updateBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'updateBar';
+  bar.className = 'update-bar';
+  bar.setAttribute('role', 'status');
+  bar.innerHTML = `${ico('download')}<span>${t('Cẩm Nang có bản mới. Tải lại để dùng tính năng mới nhất.')}</span>
+    <button class="btn btn--green btn--sm" type="button" data-action="update-now">${t('Cập nhật')}</button>
+    <button class="update-bar__close" type="button" aria-label="${t('Để sau')}">&times;</button>`;
+  bar.querySelector('.update-bar__close').addEventListener('click', () => bar.remove());
+  document.body.appendChild(bar);
 }
 
 export function applyUpdate() {
+  document.getElementById('updateBar')?.remove();
   if (!waiting) { location.reload(); return; }
   closeModal(document.getElementById('updateModal'));
   waiting.postMessage('SKIP_WAITING');
