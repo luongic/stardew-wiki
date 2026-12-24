@@ -17,6 +17,7 @@ import { altName } from '../lib/i18n.js';
 import { NPCS_DATA, CALENDAR_EVENTS } from '../../data/npcs-data.js';
 import { emptyState, wikiLink, modalHeader, matches } from '../lib/templates.js';
 import { ico } from '../lib/icons.js';
+import { npcHeartsHtml, heartsLegendHtml } from '../lib/hearts.js';
 
 const npcById = new Map(NPCS_DATA.map(n => [n.id, n]));
 const DAY_NAMES = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
@@ -290,6 +291,8 @@ function cardHtml(npc) {
           <span class="tag tag--slate">${ico('pin')} ${npc.residence.split('(')[0].trim()}</span>
         </div>
 
+        ${npcHeartsHtml(npc, { compact: true })}
+
         <div class="live-loc ${loc.festival ? 'live-loc--fest' : ''}">
           <span class="live-dot" aria-hidden="true"></span>
           <div>
@@ -377,6 +380,9 @@ const npcsTab = {
 
   renderCards(app) {
     const grid = document.getElementById('npcsGrid');
+    const legend = document.getElementById('npcHeartsLegend');
+    legend.innerHTML = heartsLegendHtml();
+    legend.hidden = !legend.innerHTML;
     const filter = app.filters.npcs;
     const q = app.searchQuery;
 
@@ -418,6 +424,8 @@ const npcsTab = {
         <div class="spec spec--slate"><div class="spec__label">${ico('residence')} NƠI CƯ NGỤ</div><div class="spec__value">${npc.residence}</div></div>
         <div class="spec spec--green"><div class="spec__label">${ico('job')} NGHỀ NGHIỆP / VAI TRÒ</div><div class="spec__value">${npc.occupation}</div></div>
       </div>
+
+      ${npcHeartsHtml(npc)}
 
       <div class="live-loc live-loc--lg ${loc.festival ? 'live-loc--fest' : ''}">
         <span class="live-dot" aria-hidden="true"></span>

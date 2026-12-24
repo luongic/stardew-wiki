@@ -788,6 +788,11 @@ export const UI_EN = {
   'Đêm nay': 'Tonight', 'không có sự kiện': 'no event', 'Xem thêm ở tab Dự Đoán': 'More in the Predictor tab', '20 trước': 'Previous 20',
   '20 sau': 'Next 20', '100 trước': 'Previous 100', '100 sau': 'Next 100', 'Mũ ngẫu nhiên': 'Mystery Hat', 'Áo ngẫu nhiên': 'Mystery Shirt',
   'Giấy dán tường ngẫu nhiên': 'Mystery Wallpaper', 'Hạt giống theo mùa': 'Seasonal Seeds', 'Kết quả tìm': 'Results for', 'tiếp theo': 'next',
+  'Tim tình bạn của từng người chơi': "Each player's friendship hearts", 'Tim tình bạn': 'Friendship hearts', 'Chưa gặp': 'Not met yet',
+  'Hoàn Hảo cần': 'Perfection needs', 'Tim theo file save': 'Hearts from your save',
+  'Tim tím: không bắt buộc cho Hoàn Hảo. Người có thể kết hôn chỉ cần 8 tim (tim 9-10, và 11-14 khi đã cưới, là tím); những người khác cần đủ 10 tim.':
+    'Purple hearts are not needed for Perfection. Marriage candidates only need 8 hearts (hearts 9-10, and 11-14 once married, are purple); everyone else needs all 10.',
+  'Số tim của từng người chơi': "Each player's hearts",
   'Món chưa có': 'Not owned yet', 'Không ra trong': 'Not given in the', 'Số lần nữa tính từ bây giờ': 'How many more from now',
   'Nạp file save để bỏ qua những món đang có trong rương.': 'Load a save to leave out what is already in your chests.',
   'Đã tặng hoặc đang giữ mọi món Bảo tàng mà hốc đá có thể ra.': 'Every museum piece a geode can give is donated or on hand.',

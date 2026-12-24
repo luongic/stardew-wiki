@@ -2550,6 +2550,22 @@ h2 .pixel-icon, h3 .pixel-icon, .panel__title .pixel-icon { width: 27px; height:
 .hearts span { width: 12px; height: 11px; background: var(--parch-200);
   clip-path: polygon(50% 100%, 0 40%, 0 15%, 20% 0, 40% 0, 50% 15%, 60% 0, 80% 0, 100% 15%, 100% 40%); }
 .hearts span.is-on { background: #e0465a; }
+/* Friendship hearts from a save (game sprites, 7x6) */
+.heart-sprite { width: 14px; height: 12px; image-rendering: pixelated; vertical-align: -1px; }
+.heart-row { display: inline-flex; flex-wrap: wrap; gap: 1px; }
+/* a small gap before the purple hearts Perfection does not need */
+.heart-row img:not(.heart-sprite--extra) + .heart-sprite--extra { margin-left: 4px; }
+.npc-hearts { margin: 8px 0; }
+.npc-hearts__list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.npc-hearts__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.85rem; }
+.npc-hearts__who { font-weight: 700; min-width: 64px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.npc-hearts__count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.npc-hearts__count small { color: #8a4fd0; margin-left: 2px; }
+.npc-hearts__row.is-done .npc-hearts__count { color: var(--green-dark); }
+.npc-hearts--compact .heart-sprite { width: 11px; height: 9px; }
+.npc-hearts--compact .npc-hearts__row .tag { font-size: 0.7rem; padding: 0 4px; }
+.npc-hearts-legend { margin: 0 0 10px; font-size: 0.88rem; }
+.npc-hearts-legend .heart-sprite { margin: 0 2px; }
 .journal-search { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .journal-search input { flex: 1; padding: 6px 10px; }
 .storage-list { display: flex; flex-direction: column; gap: 6px; }

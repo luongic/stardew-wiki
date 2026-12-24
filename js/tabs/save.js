@@ -238,6 +238,7 @@ function usesHtml() {
     { tab: 'museum', icon: 'museum', name: 'Bảo Tàng', what: 'Đánh dấu món đã quyên góp', ok: synced },
     { tab: 'fishing', icon: 'fishing', name: 'Câu Cá', what: 'Cá đã câu được, mùa hiện tại', ok: synced },
     { tab: 'today', icon: 'calendar', name: 'Hôm Nay', what: 'Ngày trong game, quà tuần này', ok: !!journal?.day },
+    { tab: 'npcs', icon: 'hearts', name: 'Dân Làng & NPC', what: 'Số tim của từng người chơi', ok: !!journal },
     { tab: 'journal', icon: 'story', name: 'Sổ Tay Nông Trại', what: 'Tình bạn, rương, máy móc, sự kiện tim, Óc Chó Vàng, Ông Nội...', ok: !!journal },
     { tab: 'secretnotes', icon: 'secret_note', name: 'Mật Thư', what: 'Mật thư đã đọc và đã thực hiện', ok: !!journal?.players?.some(p => p.notesSeen) },
     { tab: 'predictor', icon: 'oracle', name: 'Dự Đoán', what: 'Game ID và các bộ đếm của save', ok: predict?.source === 'save' },
